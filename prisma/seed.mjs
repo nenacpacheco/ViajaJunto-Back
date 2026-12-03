@@ -302,6 +302,7 @@ try {
     name: 'Férias no Sul',
     description: 'Capital e serra gaúcha com a turma.',
     status: 'PLANNING',
+    color: 'GREEN',
     startDate: day('2026-12-10'),
     endDate: day('2026-12-20'),
     inviteCode: 'SERRA234',

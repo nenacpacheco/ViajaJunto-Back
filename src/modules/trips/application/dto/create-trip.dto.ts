@@ -13,7 +13,12 @@ import {
   DEFAULT_CURRENCY,
   normalizeCurrency,
 } from '@shared/domain/currency.js';
-import { TRIP_STATUSES, type TripStatus } from '../../domain/trip.entity.js';
+import {
+  TRIP_COLORS,
+  TRIP_STATUSES,
+  type TripColor,
+  type TripStatus,
+} from '../../domain/trip.entity.js';
 
 export class CreateTripDto {
   @ApiProperty({
@@ -68,6 +73,17 @@ export class CreateTripDto {
   @IsOptional()
   @IsIn(TRIP_STATUSES)
   status?: TripStatus;
+
+  @ApiPropertyOptional({
+    description:
+      'Colour tag that helps tell the trip apart in the list. Send null on update to remove it.',
+    enum: TRIP_COLORS,
+    nullable: true,
+    example: 'GREEN',
+  })
+  @IsOptional()
+  @IsIn(TRIP_COLORS)
+  color?: TripColor | null;
 
   @ApiPropertyOptional({
     description:

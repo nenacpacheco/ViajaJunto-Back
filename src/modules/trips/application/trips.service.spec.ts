@@ -248,9 +248,41 @@ describe('TripsService', () => {
         expect.objectContaining({ status: 'CONFIRMED' }),
       );
     });
+
+    it('keeps the colour tag the creator chose', async () => {
+      repository.create.mockResolvedValue(entity({ color: 'GREEN' }));
+
+      const result = await service.create(
+        { name: 'Eurotrip 2026', color: 'GREEN' },
+        user,
+      );
+
+      expect(repository.create).toHaveBeenCalledWith(
+        expect.objectContaining({ color: 'GREEN' }),
+      );
+      expect(result.color).toBe('GREEN');
+    });
+
+    it('answers color null for a trip without a colour tag', async () => {
+      repository.create.mockResolvedValue(entity());
+
+      const result = await service.create({ name: 'Eurotrip 2026' }, user);
+
+      expect(result.color).toBeNull();
+    });
   });
 
   describe('update', () => {
+    it('lets the creator remove the colour tag', async () => {
+      repository.findById.mockResolvedValue(entity({ color: 'RED' }));
+      repository.update.mockResolvedValue(entity({ color: null }));
+
+      const result = await service.update(base.id, { color: null }, user);
+
+      expect(repository.update).toHaveBeenCalledWith(base.id, { color: null });
+      expect(result.color).toBeNull();
+    });
+
     it('lets the creator update the trip', async () => {
       repository.findById.mockResolvedValue(entity());
       repository.update.mockResolvedValue(entity());

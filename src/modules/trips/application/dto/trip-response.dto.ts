@@ -1,7 +1,9 @@
 import { ApiProperty } from '@nestjs/swagger';
 import {
+  TRIP_COLORS,
   TRIP_STATUSES,
   type Trip,
+  type TripColor,
   type TripRole,
   type TripStatus,
 } from '../../domain/trip.entity.js';
@@ -51,6 +53,14 @@ export class TripResponseDto {
   status!: TripStatus;
 
   @ApiProperty({
+    description: 'Colour tag chosen by the creator, or null when there is none.',
+    enum: TRIP_COLORS,
+    nullable: true,
+    example: 'GREEN',
+  })
+  color!: TripColor | null;
+
+  @ApiProperty({
     description: 'Owner of the trip.',
     format: 'uuid',
     example: '3f2504e0-4f89-11d3-9a0c-0305e82c3301',
@@ -87,6 +97,7 @@ export class TripResponseDto {
       startDate: entity.startDate ?? null,
       endDate: entity.endDate ?? null,
       status: entity.status,
+      color: entity.color ?? null,
       createdBy: entity.createdBy,
       currency: entity.currency,
       role,

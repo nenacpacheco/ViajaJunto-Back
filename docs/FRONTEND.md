@@ -112,7 +112,7 @@ Sem as credenciais do Google no servidor, `/auth/google` responde `503`. Esconda
 | Minhas sugestões | `GET /destinations/mine`, `GET /tourist-spots/mine` (com `status` e `rejectionReason`) |
 | Moderação (admin) | `GET /…/moderation?status=PENDING`, `PATCH /…/:id/approve`, `PATCH /…/:id/reject` `{ reason }` |
 | Minhas viagens | `GET /trips?status=` (cada uma com o seu `role`) |
-| Criar viagem | `POST /trips` `{ name, description?, startDate?, endDate?, currency? }` |
+| Criar viagem | `POST /trips` `{ name, description?, startDate?, endDate?, currency?, color? }` (`color`: `BLUE`, `TEAL`, `GREEN`, `YELLOW`, `ORANGE`, `RED`, `PINK` ou `PURPLE`; só o criador troca com `PATCH /trips/:id`, e `null` remove) |
 | Convidar | `GET /trips/:id/invite-code` (só o criador) → compartilhar o código → o outro usuário faz `POST /trips/join` `{ code }` |
 | Membros | `GET /trip-members?tripId=`, `POST /trip-members`, `PATCH /trip-members/:id` `{ permission }`, `DELETE` (buscar pessoas: `GET /users?q=`) |
 | Roteiro | `GET /trip-destinations?tripId=` (em ordem), `POST`, `PATCH`, `DELETE`, reordenar com `PUT /trips/:tripId/destinations/order` `{ destinationIds: [...] }` |

@@ -32,3 +32,24 @@ describe('CreateTripDto currency', () => {
     expect(errors[0].property).toBe('currency');
   });
 });
+
+describe('CreateTripDto color', () => {
+  const checkColor = (color?: unknown) =>
+    validate(plainToInstance(CreateTripDto, { name: 'Eurotrip', color }));
+
+  it.each(['BLUE', 'GREEN', 'PURPLE'])('accepts %s', async (color) => {
+    expect(await checkColor(color)).toHaveLength(0);
+  });
+
+  it('accepts a trip without a colour, or null to remove it', async () => {
+    expect(await checkColor(undefined)).toHaveLength(0);
+    expect(await checkColor(null)).toHaveLength(0);
+  });
+
+  it.each(['blue', '#1759a7', 'BLACK', 3])('rejects %j', async (color) => {
+    const errors = await checkColor(color);
+
+    expect(errors).toHaveLength(1);
+    expect(errors[0].property).toBe('color');
+  });
+});

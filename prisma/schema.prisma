@@ -181,6 +181,18 @@ enum TripStatus {
   COMPLETED
 }
 
+/// Colour tag the creator picks to tell trips apart in the list.
+enum TripColor {
+  BLUE
+  TEAL
+  GREEN
+  YELLOW
+  ORANGE
+  RED
+  PINK
+  PURPLE
+}
+
 enum MemberPermission {
   EDITOR
   VIEWER
@@ -193,6 +205,7 @@ model Trip {
   startDate   DateTime?  @map("start_date") @db.Date
   endDate     DateTime?  @map("end_date") @db.Date
   status      TripStatus @default(PLANNING)
+  color       TripColor?
   createdBy   String     @map("created_by")
   currency    String     @default("BRL") @db.VarChar(3)
   inviteCode  String     @unique @map("invite_code")
